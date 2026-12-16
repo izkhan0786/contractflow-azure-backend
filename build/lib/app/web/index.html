@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10212b">
+  <title>ContractFlow · Review workspace</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">CF</span><span><strong>ContractFlow</strong><small>Document review workspace</small></span></div>
+      <div class="top-actions"><span id="connection" class="connection">Checking API…</span><a href="/docs" target="_blank" rel="noopener">API docs ↗</a><button id="logout" class="text-button" hidden>Sign out</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">Evidence to decision</p><h1>Review work, with every source in sight.</h1><p>Upload a contract document, find its evidence, create a cited draft, and record an independent approval.</p></div>
+        <div class="hero-stat"><span>LOCAL DEMO</span><strong>Human review</strong><small>Required before approval</small></div>
+      </section>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="login-panel" class="card login-card">
+        <div><p class="eyebrow">01 / Access</p><h2>Sign in</h2><p>Use a local account provisioned by the administrator. A reviewer must use a separate account to approve a draft.</p></div>
+        <form id="login-form">
+          <label>Email<input id="email" type="email" autocomplete="username" required placeholder="author@example.com"></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Sign in <span>→</span></button>
+        </form>
+      </section>
+      <div id="workspace" hidden>
+        <div class="workspace-heading"><div><p class="eyebrow">Workspace</p><h2 id="team-title">Your team</h2></div><label class="team-picker">Team<select id="team-select"></select></label></div>
+        <div class="metrics"><div><span>Documents</span><strong id="document-count">0</strong></div><div><span>Ready to search</span><strong id="ready-count">0</strong></div><div><span>Pending review</span><strong id="pending-count">0</strong></div><div><span>Approved</span><strong id="approved-count">0</strong></div></div>
+        <div class="grid">
+          <section class="card" id="upload-panel"><div class="section-head"><div><p class="eyebrow">02 / Ingest</p><h3>Documents</h3></div><button id="refresh" class="subtle">Refresh</button></div><form id="upload-form" class="upload-form"><label class="file-zone">Choose PDF or DOCX<input id="document-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label><button class="primary" type="submit">Upload document</button></form><div id="documents" class="list empty">No documents yet.</div></section>
+          <section class="card" id="search-panel"><p class="eyebrow">03 / Retrieve</p><h3>Search evidence</h3><form id="search-form" class="stack"><label>Question<input id="search-question" required minlength="3" placeholder="What is the payment deadline?"></label><button class="primary" type="submit">Search sources</button></form><div id="search-results" class="list empty">Search results will appear here.</div></section>
+          <section class="card" id="draft-panel"><p class="eyebrow">04 / Draft</p><h3>Create a cited reply</h3><form id="draft-form" class="stack"><label>Question<textarea id="draft-question" rows="3" required minlength="3" placeholder="What is the payment deadline?"></textarea></label><button class="primary" type="submit">Create draft</button></form><div id="drafts" class="list empty">No drafts yet.</div></section>
+          <section class="card" id="audit-panel"><div class="section-head"><div><p class="eyebrow">05 / Trace</p><h3>Audit trail</h3></div><button id="audit-refresh" class="subtle">Refresh</button></div><div id="audit" class="list empty">Authorized audit events will appear here.</div></section>
+        </div>
+      </div>
+    </main>
+    <footer>ContractFlow local demo · Verify source documents before approving AI-assisted drafts.</footer>
+  </div>
+</body>
+</html>
